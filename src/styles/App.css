@@ -1,61 +1,113 @@
+/* 🌈 Global Styles */
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  min-height: 100vh;
+}
+
+/* 🌐 Container */
+.home {
+  padding: 2rem;
+}
+
+/* 🔍 Search Bar */
+input {
+  width: 100%;
+  max-width: 500px;
+  display: block;
+  margin: 0 auto 2rem;
+  padding: 12px 16px;
+  border-radius: 25px;
+  border: none;
+  outline: none;
+  font-size: 16px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  transition: 0.3s;
+}
+
+input:focus {
+  transform: scale(1.03);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+}
+
+/* 🧾 Grid */
 .cards-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
   gap: 2rem;
-  padding: 2rem;
 }
 
+/* 🃏 Card */
 .card {
   display: block;
-  background: #ffffff;
-  border-radius: 12px;
+  background: white;
+  border-radius: 16px;
   overflow: hidden;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
   text-decoration: none;
-  color: inherit;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  color: #333;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  position: relative;
 }
 
+/* ✨ Gradient Border Effect */
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  padding: 2px;
+  background: linear-gradient(45deg, #ff6a00, #ee0979, #00c6ff);
+  -webkit-mask: 
+    linear-gradient(#fff 0 0) content-box, 
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+}
+
+/* 🎯 Hover Effect */
 .card:hover {
-  transform: translateY(-6px) scale(1.02);
-  box-shadow: 0 10px 22px rgba(0,0,0,0.15);
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.25);
 }
 
+/* 🏳️ Flag */
 .card__flag {
   width: 100%;
   height: 160px;
   object-fit: cover;
-  border-bottom: 1px solid #eee;
 }
 
+/* 📄 Card Body */
 .card__body {
   padding: 1rem;
 }
 
 .card__name {
-  font-weight: 600;
-  font-size: 1.1rem;
-  margin-bottom: 0.6rem;
-}
-
-.card__body p {
-  font-size: 0.9rem;
-  margin: 0.2rem 0;
-}
-
-.card__body span {
-  font-weight: 500;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
   color: #444;
 }
 
+/* ✨ Highlight Labels */
+.card__body span {
+  color: #764ba2;
+  font-weight: 600;
+}
+
+/* 📢 Status Messages */
 .home__status {
   text-align: center;
   padding: 2rem;
-  color: #666;
-  font-size: 1rem;
+  color: white;
+  font-size: 18px;
+  font-weight: 500;
 }
 
+/* ❌ Error */
 .home__status--error {
-  color: #e53935;
-  font-weight: 500;
+  color: #ff4d4d;
+  background: rgba(255,255,255,0.1);
+  border-radius: 10px;
 }
